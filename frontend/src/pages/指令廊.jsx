@@ -11,7 +11,10 @@ export default function 指令廊() {
   return (
     <div>
       <h2 className="题">指令廊</h2>
-      <p className="述">在线直达为送达；离线入在途并进补投条；指纹不符即拒令。</p>
+      <p className="述">
+        在线直达为送达；离线入在途并进补投条；指纹不符即拒令。被容量闸“挤最旧”的令在此置为
+        <b className="作废"> 作废</b> 并写明作废原因，拒收令为<b className="坏"> 拒令</b>。
+      </p>
       <div className="行">
         <button
           className="主钮"
@@ -48,7 +51,19 @@ export default function 指令廊() {
               <td>{r.令号}</td>
               <td>{r.设备键}</td>
               <td>{r.动作}</td>
-              <td className={r.状态 === "拒令" ? "坏" : r.状态 === "送达" ? "好" : "淡"}>{r.状态}</td>
+              <td
+                className={
+                  r.状态 === "拒令"
+                    ? "坏"
+                    : r.状态 === "送达"
+                    ? "好"
+                    : r.状态 === "作废"
+                    ? "作废"
+                    : "淡"
+                }
+              >
+                {r.状态}
+              </td>
               <td className="淡">{r.凭证指纹}</td>
               <td className="淡">{r.说明}</td>
             </tr>

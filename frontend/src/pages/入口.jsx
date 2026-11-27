@@ -63,12 +63,28 @@ export default function 入口() {
 
       {d && (
         <div className="带条">
-          {Object.entries(d).map(([k, v]) => (
-            <div className="带项" key={k}>
-              <b>{v}</b>
-              <span>{k}</span>
+          {/* 容量闸水位单独成项（对象不能直接作为 React 子节点渲染）。 */}
+          {typeof d.闸口水位 === "number" && (
+            <div className="带项">
+              <b className={d.闸口水位 >= d.闸口容量 ? "坏" : ""}>
+                {d.闸口水位}/{d.闸口容量 ?? "?"}
+              </b>
+              <span>闸口水位（与积压同源）</span>
             </div>
-          ))}
+          )}
+          {Object.entries(d)
+            .filter(([k, v]) => {
+              // 只渲染标量；闸口/最近裁决等嵌套对象交给专门页面，避免 React 崩溃。
+              if (k === "闸口水位" || k === "闸口容量") return false; // 上方专门成项
+              if (v === null || ["string", "number", "boolean"].includes(typeof v)) return true;
+              return false;
+            })
+            .map(([k, v]) => (
+              <div className="带项" key={k}>
+                <b>{typeof v === "boolean" ? String(v) : v}</b>
+                <span>{k}</span>
+              </div>
+            ))}
         </div>
       )}
     </div>
